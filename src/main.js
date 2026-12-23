@@ -1,4 +1,4 @@
-import { PERSON, ROLES, STACK } from './resume.js'
+import { PERSON, RACKS, ROLES } from './resume.js'
 import { aboutPage, cvPage, rolePage } from './ui/pages.js'
 import { createMap } from './ui/map.js'
 
@@ -53,12 +53,12 @@ function setRole(i) {
 
 function setSlot(i) {
   state.slot = i
-  const g = STACK[i]
-  wipe($('#rack-tags'), `<span>Rack ${i + 1} of ${STACK.length}</span>`)
+  const g = RACKS[i]
+  wipe($('#rack-tags'), `<span>Rack ${i + 1} of ${RACKS.length}</span>`)
   wipe($('#rack-name'), esc(g.title))
   wipe($('#rack-info'), esc(g.info))
   stage?.view(state.view, { slot: i })
-  if (state.view === 'stack') rail(STACK.length, i)
+  if (state.view === 'stack') rail(RACKS.length, i)
 }
 
 function show(view) {
@@ -114,7 +114,7 @@ function move(d) {
     if (n >= 0) setRole(n)
   } else if (state.view === 'stack') {
     const n = state.slot + d
-    if (n >= STACK.length) return go('#/about')
+    if (n >= RACKS.length) return go('#/about')
     if (n < 0) { state.role = ROLES.length - 1; return go('#/') }
     setSlot(n)
   }
@@ -237,7 +237,7 @@ async function retry() {
 let loaded = false
 try {
   const { createStage } = await import('./world/stage.js'); loaded = true
-  stage = await createStage({ canvas: $('#scene'), groups: STACK, reduced, onProgress: (v) => { goal = v } })
+  stage = await createStage({ canvas: $('#scene'), groups: RACKS, reduced, onProgress: (v) => { goal = v } })
   ready = true; memo('')
   ui.count.textContent = '100'; ui.gate.style.setProperty('--load', 1); ui.gate.classList.add('ready')
   ui.enter.disabled = false

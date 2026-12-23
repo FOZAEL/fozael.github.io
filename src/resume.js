@@ -77,7 +77,7 @@ export const ROLES = [
   },
   {
     id: 'expoprint', name: 'ExpoPrint', org: 'expoprint.io', role: 'AWS DevOps Engineer', years: '2022 to 2024', short: '2022 to 2024',
-    where: 'United States, remote', platform: 'AWS', sculpture: 'A printer',
+    where: 'United States, remote', platform: 'AWS', sculpture: 'An event tent',
     headline: 'AWS infrastructure, written as code.',
     summary: 'I designed, built and maintained ExpoPrint’s production AWS infrastructure and led the two DevOps engineers who looked after it with me.',
     built: [
@@ -132,18 +132,25 @@ export const ROLES = [
   },
 ]
 
-// Ten racks on the west arcade, in walking order.
+// Every skill, by group. The plain page and the PDF list them all.
 export const STACK = [
-  { title: 'Cloud platforms', items: ['Microsoft Azure', 'Amazon Web Services', 'VMware', 'Oracle Cloud'], info: 'Azure first, then AWS and VMware.' },
-  { title: 'Azure', items: ['Azure DevOps', 'Azure Pipelines', 'Azure Repos', 'AKS', 'Container Registry', 'App Service', 'Functions', 'Azure Monitor', 'Log Analytics', 'Application Insights', 'Key Vault', 'Entra ID', 'Resource Manager', 'Flexible MySQL'], info: 'Runs EzForensics: AKS, Pipelines, Key Vault.' },
-  { title: 'AWS', items: ['EC2', 'ECS', 'Lambda', 'AWS CDK', 'CloudFormation', 'ECR', 'S3', 'RDS', 'Aurora', 'CloudWatch', 'CloudTrail', 'Secrets Manager', 'IAM', 'VPC', 'Route 53', 'ELB', 'Auto Scaling'], info: 'Ran ExpoPrint, written as code in CDK.' },
-  { title: 'DevOps and automation', items: ['Docker', 'Kubernetes', 'Helm', 'Terraform', 'Ansible', 'GitHub Actions', 'Azure Pipelines', 'AWS CDK', 'CI/CD automation', 'GitOps'], info: 'Terraform, Ansible, Docker and Kubernetes.' },
-  { title: 'Databases', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'AWS RDS', 'AWS Aurora', 'Azure Flexible MySQL', 'Snowflake'], info: 'PostgreSQL and MySQL, on AWS and Azure.' },
-  { title: 'Security and networking', items: ['Network+', 'Security+', 'CEH', 'CCNA 200-301', 'LPIC-1', 'MCSA 2016', 'Kali Linux', 'Nmap', 'Wireshark'], info: 'Certified in Network+, Security+ and CEH.' },
-  { title: 'Observability', items: ['Prometheus', 'Grafana', 'New Relic', 'Observium', 'Headlamp', 'Azure Monitor', 'Log Analytics'], info: 'Prometheus, Grafana and New Relic.' },
-  { title: 'Languages', items: ['Python', 'Go', 'Bash', 'Shell scripting', 'TypeScript', 'JavaScript', 'PHP', 'C'], info: 'Python, Go, Bash and TypeScript.' },
-  { title: 'Web', items: ['React', 'Next.js', 'NestJS', 'Django', 'Flask', 'Strapi', 'GraphQL', 'Tailwind CSS', 'WordPress', 'Web3'], info: 'React, Next.js, NestJS and Django.' },
-  { title: 'Collaboration and design', items: ['Git', 'GitHub', 'Jira', 'Notion', 'Slack', 'Figma', 'UI/UX design', 'Photoshop'], info: 'Git, Jira, Notion and Figma.' },
+  { title: 'Cloud platforms', items: ['Microsoft Azure', 'Amazon Web Services', 'VMware', 'Oracle Cloud'] },
+  { title: 'Azure', items: ['Azure DevOps', 'Azure Pipelines', 'Azure Repos', 'AKS', 'Container Registry', 'App Service', 'Functions', 'Azure Monitor', 'Log Analytics', 'Application Insights', 'Key Vault', 'Entra ID', 'Resource Manager', 'Flexible MySQL'] },
+  { title: 'AWS', items: ['EC2', 'ECS', 'Lambda', 'AWS CDK', 'CloudFormation', 'ECR', 'S3', 'RDS', 'Aurora', 'CloudWatch', 'CloudTrail', 'Secrets Manager', 'IAM', 'VPC', 'Route 53', 'ELB', 'Auto Scaling'] },
+  { title: 'DevOps and automation', items: ['Docker', 'Kubernetes', 'Helm', 'Terraform', 'Ansible', 'GitHub Actions', 'Azure Pipelines', 'AWS CDK', 'CI/CD automation', 'GitOps'] },
+  { title: 'Databases', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'AWS RDS', 'AWS Aurora', 'Azure Flexible MySQL', 'Snowflake'] },
+  { title: 'Security and networking', items: ['Network+', 'Security+', 'CEH', 'CCNA 200-301', 'LPIC-1', 'MCSA 2016', 'Kali Linux', 'Nmap', 'Wireshark'] },
+  { title: 'Observability', items: ['Prometheus', 'Grafana', 'New Relic', 'Observium', 'Headlamp', 'Azure Monitor', 'Log Analytics'] },
+  { title: 'Languages', items: ['Python', 'Go', 'Bash', 'Shell scripting', 'TypeScript', 'JavaScript', 'PHP', 'C'] },
+  { title: 'Web', items: ['React', 'Next.js', 'NestJS', 'Django', 'Flask', 'Strapi', 'GraphQL', 'Tailwind CSS', 'WordPress', 'Web3'] },
+  { title: 'Collaboration and design', items: ['Git', 'GitHub', 'Jira', 'Notion', 'Slack', 'Figma', 'UI/UX design', 'Photoshop'] },
+]
+
+/** The three racks you can open in the server room. */
+export const RACKS = [
+  { title: 'Azure', items: ['AKS', 'Azure DevOps', 'Azure Pipelines', 'App Service', 'Functions', 'Key Vault', 'Entra ID', 'Azure Monitor'], info: 'Runs EzForensics: AKS, Pipelines, Key Vault.' },
+  { title: 'AWS', items: ['ECS', 'EC2', 'Lambda', 'AWS CDK', 'S3', 'Aurora', 'IAM', 'CloudWatch'], info: 'Ran ExpoPrint, written as code in CDK.' },
+  { title: 'DevOps', items: ['Kubernetes', 'Docker', 'Helm', 'Terraform', 'Ansible', 'GitHub Actions', 'GitOps', 'CI/CD'], info: 'Terraform, Ansible, Docker and Kubernetes.' },
 ]
 
 export const RECORD = [

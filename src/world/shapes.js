@@ -122,46 +122,49 @@ export function clapper(size) {
   return s.done(rand)
 }
 
-/** ExpoPrint: a printer, with a colour print coming out of it. */
-export function printer(size) {
+/** ExpoPrint: the printed canopy tent it sells for events. A square frame, one peaked roof, a wall and a counter. */
+export function tent(size) {
   const s = sink(size); const rand = rng(3); const N = s.N
-  const W = 1.72; const cy = 0.42; const H = 0.50; const D = 0.86
-  // Body, with a slot along the front and a small panel beside it
-  block(s, rand, N * 0.34, [0, cy, -0.2], [W, H, D], 0.10, (p, n) => {
-    if (n[2] > 0.7) {
-      if (Math.abs(p[0]) < 1.34 && p[1] > -0.30 && p[1] < -0.12) return [0.07, 0.08, 0.11]
-      if (p[0] > 1.02 && p[0] < 1.46 && p[1] > 0.10 && p[1] < 0.30) return p[0] > 1.34 ? [1, 0.82, 0.12] : [0.16, 0.20, 0.28]
-      if (Math.abs(p[1] - 0.015) < 0.012) return [0.30, 0.34, 0.42]
-    }
-    if (n[1] > 0.7 && Math.abs(p[0]) < 1.22 && p[2] > -0.62 && p[2] < -0.44) return [0.10, 0.11, 0.15]
-    const c = 0.80 + 0.10 * rand(); return [c * 0.93, c * 0.97, c * 1.04]
-  })
-  // A band round the foot of it, so the body does not float
-  block(s, rand, N * 0.07, [0, cy - H - 0.05, -0.2], [W - 0.12, 0.07, D - 0.08], 0.03, () => { const c = 0.30 + 0.06 * rand(); return [c * 0.9, c, c * 1.25] })
-  // Blank paper waiting behind
-  const lean = 0.24; const rise = 1.18
-  for (let k = 0; k < N * 0.13; k++) {
-    const x = (rand() * 2 - 1) * 1.12; const t = rand() * rise; const f = rand() < 0.7 ? 1 : -1; const edge = 1.12 - Math.abs(x) < 0.02 || rise - t < 0.02 ? 1 : 0.86 + 0.06 * rand()
-    s.put(x, cy + H + Math.cos(lean) * t - 0.02, -0.72 - Math.sin(lean) * t + f * 0.012, 0, Math.sin(lean) * f, Math.cos(lean) * f, edge * 0.96, edge * 0.98, edge)
+  const S = 1.62; const eave = 0.72; const peak = 1.78; const skirt = 0.50; const foot = -1.80; const cap = 0.10
+  const ink = '#14161d'; const sun = '#f6cf1d'
+  // Roof: four slopes, drawn in a little as fabric is, with a seam down each corner
+  const side = (k, x, z) => (k === 0 ? [x, z] : k === 1 ? [z, -x] : k === 2 ? [-x, -z] : [-z, x])
+  for (let q = 0; q < N * 0.40; q++) {
+    const k = q % 4; const t = 1 - Math.sqrt(rand() * (1 - cap * cap) + cap * cap); const w = S * (1 - t); const x = (rand() * 2 - 1) * w
+    const y = eave + (peak - eave) * (t * 0.80 + t * t * 0.20); const [px, pz] = side(k, x, w); const [nx, nz] = side(k, 0, peak - eave)
+    const c = w - Math.abs(x) < 0.028 ? 0.40 : 0.77 + 0.10 * rand(); s.put(px, y, pz, nx, S, nz, c * 0.93, c * 0.97, c * 1.05)
   }
-  // The print: hills at sunset in process inks, and the ink squares along the bottom
-  const picture = art(480, 420, (g, w, h) => {
-    g.fillStyle = '#f7f9ff'; g.fillRect(0, 0, w, h)
-    g.save(); g.beginPath(); g.rect(26, 22, w - 52, 304); g.clip()
-    g.fillStyle = '#16b4ee'; g.fillRect(0, 0, w, h); g.fillStyle = '#7fd6f5'; g.fillRect(0, 150, w, h)
-    g.fillStyle = '#ffd60a'; g.beginPath(); g.arc(328, 132, 62, 0, TAU); g.fill()
-    const hill = (c, pts) => { g.fillStyle = c; g.beginPath(); g.moveTo(0, h); for (const [x, y] of pts) g.lineTo(x, y); g.lineTo(w, h); g.fill() }
-    hill('#ec1279', [[0, 236], [120, 112], [214, 214], [262, 172], [372, 262], [480, 196]]); hill('#7a1390', [[0, 300], [92, 224], [212, 300], [330, 238], [480, 312]]); g.restore()
-    ;['#16b4ee', '#ec1279', '#ffd60a', '#20222c'].forEach((c, k) => { g.fillStyle = c; g.fillRect(26 + k * 62, 350, 46, 46) })
+  block(s, rand, N * 0.012, [0, peak - 0.04, 0], [cap + 0.02, 0.07, cap + 0.02], 0.02, () => [0.98, 0.80, 0.12])
+  // The printed band hanging from its edge
+  const band = art(972, 150, (g, w, h) => {
+    g.fillStyle = sun; g.fillRect(0, 0, w, h); g.fillStyle = ink; g.font = '600 128px Geist, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ExpoPrint', w / 2, h / 2 + 2)
   })
-  // Out of the slot, over, and down
-  const L = 2.42; const prof = []; { let y = cy - 0.21; let z = 0.62; for (let k = 0; k <= 200; k++) { const t = k / 200; const th = 0.10 + 1.30 * Math.min(1, t * 3.4) * (1 - 0.16 * t); prof.push([y, z, th]); y -= Math.sin(th) * (L / 200); z += Math.cos(th) * (L / 200) } }
+  for (let q = 0; q < N * 0.19; q++) {
+    const k = [0, 0, 1, 3, 2][q % 5]; const u = rand(); const v = rand(); const [px, pz] = side(k, (u * 2 - 1) * S, S + 0.012); const [nx, nz] = side(k, 0, 1); s.put(px, eave - v * skirt, pz, nx, 0, nz, ...band(u, v))
+  }
+  // Four square posts on their feet
+  for (const x of [-1, 1]) for (const z of [-1, 1]) {
+    const c = [x * (S - 0.07), (foot + eave) / 2, z * (S - 0.07)]
+    block(s, rand, N * 0.021, c, [0.055, (eave - foot) / 2, 0.055], 0.015, () => { const g = 0.74 + 0.1 * rand(); return [g * 0.92, g * 0.97, g * 1.05] })
+    block(s, rand, N * 0.006, [c[0], foot + 0.03, c[2]], [0.13, 0.03, 0.13], 0.02, () => [0.40, 0.46, 0.58])
+  }
+  // Back wall, plain but for a border
+  const wall = art(480, 380, (g, w, h) => {
+    g.fillStyle = '#8495ba'; g.fillRect(0, 0, w, h); g.strokeStyle = '#eef4ff'; g.lineWidth = 10; g.strokeRect(22, 22, w - 44, h - 44)
+  })
+  for (let q = 0; q < N * 0.17; q++) {
+    const u = rand(); const v = rand(); const f = rand() < 0.8 ? 1 : -1; const top = eave - 0.05; const low = foot + 0.10
+    s.put((u * 2 - 1) * (S - 0.13), top + (low - top) * v, -S + 0.07 + f * 0.012, 0, 0, f, ...(f > 0 ? wall(u, v) : [0.30, 0.35, 0.46]))
+  }
+  // Counter
+  const ch = 0.46; const cw = 0.86
   while (!s.full) {
-    const t = rand(); const x = rand() * 2 - 1; const [y, z, th] = prof[Math.floor(t * 200)]; const f = rand() < 0.82 ? 1 : -1
-    const c = f > 0 ? picture((x + 1) / 2, (t - 0.12) / 0.88) : [0.80, 0.83, 0.88]
-    s.put(x * 1.26, y + Math.cos(th) * f * 0.012, z + Math.sin(th) * f * 0.012, 0, Math.cos(th) * f, Math.sin(th) * f, ...c)
+    block(s, rand, N * 0.05, [0, foot + ch, 0.42], [cw, ch, 0.34], 0.03, (p, n) => {
+      if (n[1] > 0.7) return [0.95, 0.97, 1]
+      if (n[2] > 0.7 && Math.abs(p[0]) < 0.17 && Math.abs(p[1] - 0.02) < 0.17) return [0.98, 0.80, 0.12]
+      const c = 0.76 + 0.10 * rand(); return [c * 0.93, c * 0.97, c * 1.05]
+    })
   }
-  for (let i = 0; i < N; i++) { s.pos[i * 4 + 1] -= 0.12; s.pos[i * 4 + 2] -= 0.25 }
   return s.done(rand)
 }
 

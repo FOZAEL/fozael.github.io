@@ -18,7 +18,7 @@ const breathe = () => new Promise((r) => setTimeout(r, 0))
 const SCULPTURES = [
   { tint: [1.0, 0.74, 0.54], glow: 1.0, anchor: [1.05, 0.95, 0.35], yaw: (t) => Math.sin(t * 0.33) * 0.5, spin: () => 0, sweep: true },
   { tint: [1.0, 0.78, 0.60], glow: 1.0, anchor: [1.70, 0.36, 0.15], yaw: (t) => -0.42 + Math.sin(t * 0.3) * 0.26, spin: () => 0, pitch: 0.05 },
-  { tint: [1.0, 0.70, 0.58], glow: 0.95, anchor: [1.62, 0.72, 0.3], yaw: (t) => -0.50 + Math.sin(t * 0.3) * 0.24, spin: () => 0, pitch: 0.20 },
+  { tint: [1.0, 0.70, 0.58], glow: 0.95, anchor: [1.63, 0.47, 1.40], yaw: (t) => -0.30 + Math.sin(t * 0.3) * 0.20, spin: () => 0, pitch: 0.16 },
   { tint: [1.0, 0.66, 0.36], glow: 1.1, anchor: [0.72, 1.66, 0.28], yaw: (t) => 0.5 + t * 0.13, spin: () => 0, pitch: 0.42 },
 ]
 const homeOf = (i) => [0, tierY(i), 0]
@@ -59,7 +59,7 @@ export async function createStage({ canvas, groups, onProgress, reduced }) {
   const tower = createTower({ uniforms: U }); step(0.58); await breathe()
   const room = createRoom({ groups, uniforms: U, quality }); step(0.62); await breathe()
   const shapes = []
-  const makers = [() => SHAPES.fingerprint(size, print), () => SHAPES.clapper(size), () => SHAPES.printer(size), () => SHAPES.citadel(size)]
+  const makers = [() => SHAPES.fingerprint(size, print), () => SHAPES.clapper(size), () => SHAPES.tent(size), () => SHAPES.citadel(size)]
   for (const mk of makers) { shapes.push(mk()); step(0.62 + 0.07 * shapes.length); await breathe() }
   const fountain = createFountain({ renderer, size, uniforms: U, shapes })
   fountain.place(homeOf(0), tierAz(0)); fountain.look.uPx = land.look.uPx
@@ -105,7 +105,7 @@ export async function createStage({ canvas, groups, onProgress, reduced }) {
     role: () => { const i = fountain.current; const y = tierY(i); const a = tierAz(i) + 0.22; return [a, 11.2, y + 1.6, a, 0, y - 0.1, 41, tall() ? 0 : 0.2, 0, 0.03] },
     stack: () => {
       // Out along the fiber, square to the door, in, then along the row to one rack
-      const x = rackX(st.slot); const T = tall()
+      const x = rackX(ROOM.first + st.slot); const T = tall()
       if (!st.inside) {
         const [hx, hy, hz] = here()
         if (st.trip < 0.40) return via([st.side * 3.4, 4.2, 14], [0, 1.4, 1], 48, T ? [0, 0.12] : [-0.10, 0])
@@ -187,7 +187,7 @@ export async function createStage({ canvas, groups, onProgress, reduced }) {
     const lit = e < 0 ? 0 : reduced ? 1 : smooth(0.7, 2.1, fountain.since) * smooth(1.6, 3.4, e)
     U.uCore.value.set(home[0], home[1], home[2], lv.core * lit * SCULPTURES[i].glow)
     U.uHot.value = lv.hot; U.uHeat.value = lv.heat * (reduced ? 1 : smooth(1.6, 3.6, e));
-    room.look.uSlot.value = st.slot; room.look.uSlotMix.value = lv.slot; room.city.look.uCity.value = e < 0 ? 0 : reduced ? 1 : smooth(1.4, 4.6, e); st.door += ((near2() ? 1 : 0) - st.door) * (reduced ? 1 : 1 - Math.exp(-dt * (st.out ? 11 : 4.5))); room.look.uDoor.value = st.door
+    room.look.uSlot.value = ROOM.first + st.slot; room.look.uSlotMix.value = lv.slot; room.city.look.uCity.value = e < 0 ? 0 : reduced ? 1 : smooth(1.4, 4.6, e); st.door += ((near2() ? 1 : 0) - st.door) * (reduced ? 1 : 1 - Math.exp(-dt * (st.out ? 11 : 4.5))); room.look.uDoor.value = st.door
     room.look.uOn.value = 0.22 + 0.78 * lv.on; room.look.uLit.value = e < 0 ? 0 : (0.55 + 0.45 * lv.on) * (reduced ? 1 : smooth(1.2, 3.4, e)); land.look.uCool.value = lv.cool
     // A pulse runs down the fiber ahead of you, and the racks wake in turn as it lands
     st.run = v === 'stack' ? (reduced ? 9 : (st.run ?? 0) + dt) : 0; room.look.uHead.value = st.run ? 2 + st.run * 21 : -20; room.look.uWake.value = v === 'stack' ? smooth(1.4, 3.4, st.run) : 0
@@ -304,12 +304,13 @@ export async function createStage({ canvas, groups, onProgress, reduced }) {
     view(name, { slot } = {}) { st.view = name; if (slot != null) st.slot = slot },
     sculpture(i) { if (i !== fountain.current && fountain.count > i) { fountain.show(i, homeOf(i), tierAz(i), true); drag.yaw = drag.v = 0; ping(0.5) } },
     grab(x) { drag.on = true; drag.x = x; drag.v = 0 },
-    /** Which rack is under this point of the screen, or -1. */
+    /** Which of the racks you can open is under this point of the screen, or -1. */
     pick(px, py) {
       if (st.view !== 'stack' || !st.inside) return -1
       const o = V3(...here()); const d = V3((px / innerWidth) * 2 - 1, 1 - (py / innerHeight) * 2, 0.5).unproject(camera).applyMatrix4(room.look.uInv.value).sub(o); const k = (ROOM.face - o.z) / d.z
-      const x = o.x + d.x * k; const y = o.y + d.y * k; const j = Math.round(x / ROOM.pitch + 4.5)
-      return k > 0 && y > 0 && y < ROOM.rackH + 0.1 && j >= 0 && j < 10 && Math.abs(x - rackX(j)) < ROOM.w / 2 ? j : -1
+      const x = o.x + d.x * k; const y = o.y + d.y * k; const j = Math.round(x / ROOM.pitch + (ROOM.racks - 1) / 2)
+      const i = j - ROOM.first
+      return k > 0 && y > 0 && y < ROOM.rackH + 0.1 && i >= 0 && i < groups.length && Math.abs(x - rackX(j)) < ROOM.w / 2 ? i : -1
     },
     /** Screen position (CSS px) of the current sculpture's label anchor. */
     anchor() {
