@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ahmad Fozail Amiri, Cloud &amp; DevOps engineer</title>
+  <meta name="description" content="Resume of Ahmad Fozail Amiri, Cloud and DevOps engineer in Herat, working remotely across Azure, AWS, Kubernetes and private cloud.">
+  <meta name="theme-color" content="#070202">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070202'/%3E%3Cpath d='M6 6h20v20H6zM9 9v14h14V9zM13 13h6v6h-6z' fill='%23f6cf1d' fill-rule='evenodd'/%3E%3C/svg%3E">
+  <link rel="preload" href="lib/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="lib/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <!-- three.js 0.180.0 (MIT). It and the fonts are kept in lib/, so the page needs no other server -->
+  <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+  <link rel="modulepreload" href="lib/three.module.min.js">
+  <link rel="modulepreload" href="lib/three.core.min.js">
+</head>
+<body data-view="intro">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <!-- Entrance -->
+  <section id="gate" aria-label="Entrance">
+    <div class="gate-frame" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b></div>
+    <h1 class="gate-name"><span>Ahmad</span> <span>Fozail</span> <span>Amiri</span></h1>
+    <p class="gate-title">Cloud &amp; DevOps engineer</p>
+    <button id="enter" type="button" disabled>
+      <svg viewBox="0 0 96 96" aria-hidden="true"><g id="enter-mark"></g></svg>
+      <span class="enter-label"><span id="enter-text">Loading</span><small id="enter-hint"></small></span>
+    </button>
+    <p class="gate-count" aria-hidden="true"><span id="count">0</span></p>
+    <a class="gate-skip" href="#/text">Read as plain text</a>
+  </section>
+
+  <!-- Heads-up display -->
+  <header class="hud top">
+    <a class="who" href="#/"><strong>Ahmad Fozail Amiri</strong><span>Cloud &amp; DevOps engineer</span></a>
+    <nav class="sections" aria-label="Sections">
+      <a href="#/" data-nav="work">Work</a>
+      <a href="#/stack" data-nav="stack">Stack</a>
+      <a href="#/about" data-nav="about">About</a>
+    </nav>
+    <nav class="index" id="index" aria-label="Roles"></nav>
+    <a class="cta" href="#/about">Get in touch</a>
+  </header>
+
+  <div class="rail" id="rail" aria-hidden="true"></div>
+
+  <!-- Role label, tied to the sculpture -->
+  <svg id="leader" aria-hidden="true"><polyline id="leader-line" points=""></polyline><rect id="leader-dot" width="7" height="7"></rect></svg>
+  <section id="label" aria-live="polite">
+    <p class="tags" id="label-tags"></p>
+    <h2 id="label-name"></h2>
+    <p class="label-role" id="label-role"></p>
+    <a class="go" id="label-go" href="#/">View role</a>
+  </section>
+  <button class="step prev" id="prev" type="button" aria-label="Previous role"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+  <button class="step next" id="next" type="button" aria-label="Next role"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+
+  <!-- Stack -->
+  <section id="stack" aria-label="Stack" inert>
+    <div aria-live="polite">
+      <p class="tags" id="rack-tags"></p>
+      <h2 id="rack-name"></h2>
+      <p id="rack-info"></p>
+    </div>
+  </section>
+
+  <!-- Role detail -->
+  <main id="role" class="sheet" tabindex="-1" inert></main>
+
+  <!-- About -->
+  <section id="about" class="sheet" tabindex="-1" aria-label="About" inert></section>
+
+  <footer class="hud bottom">
+    <p id="hint"></p>
+    <p id="figure"></p>
+    <p class="place"><span id="clock"></span> <span id="place"></span></p>
+  </footer>
+
+  <!-- Plain text version: also what prints, and what shows if WebGL is unavailable -->
+  <article id="cv" hidden></article>
+
+  <p id="toast" role="status" aria-live="polite"></p>
+
+  <noscript>
+    <style>#gate,.hud,.rail,.step,#label,#leader,#scene{display:none!important}body{overflow:auto}</style>
+    <div class="noscript">
+      <h1>Ahmad Fozail Amiri</h1>
+      <p>Cloud and DevOps engineer in Herat, Afghanistan. This page needs JavaScript to show the full resume.</p>
+      <p><a href="mailto:fozail23@proton.me">fozail23@proton.me</a>, <a href="https://www.linkedin.com/in/ahmad-fozail-amiri">LinkedIn</a>, <a href="https://github.com/fozael">GitHub</a></p>
+    </div>
+  </noscript>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
