@@ -1,6 +1,6 @@
-// Grows a synthetic fingerprint (nobody's) into assets/fingerprint.bin:
+// Grows a synthetic fingerprint (nobody's) into 3d/assets/fingerprint.bin:
 //
-//   node tools/fingerprint.mjs
+//   node 3d/tools/fingerprint.mjs
 //
 // An orientation field with two loops and two deltas makes a whorl; repeatedly applying an
 // oriented Gabor filter to noise then grows ridges along it, minutiae included.
